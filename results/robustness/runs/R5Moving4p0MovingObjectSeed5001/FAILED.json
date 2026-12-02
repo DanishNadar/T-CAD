@@ -1,0 +1,9 @@
+{
+  "runId": "R5Moving4p0MovingObjectSeed5001",
+  "family": "movingObject",
+  "seed": 5001,
+  "split": "robustness",
+  "status": "failed",
+  "error": "ValueError: high - low < 0",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Danis\\Documents\\528\\FinalProject\\T-CAD\\src\\tcad\\experiments\\runner.py\", line 230, in runJob\n    spec = buildScenario(job[\"family\"], job[\"seed\"], params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Danis\\Documents\\528\\FinalProject\\T-CAD\\src\\tcad\\simulation\\scenarios.py\", line 301, in buildScenario\n    lay, faults, overrides, desc = families[family](rng, p, duration)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Danis\\Documents\\528\\FinalProject\\T-CAD\\src\\tcad\\simulation\\scenarios.py\", line 251, in familyMoving\n    lay = _base(rng, p, p.get(\"numberOfCavs\", 4), p.get(\"numberOfTrafficDense\", 8), 2, 1,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Danis\\Documents\\528\\FinalProject\\T-CAD\\src\\tcad\\simulation\\scenarios.py\", line 164, in _base\n    lay.addVehicle(f\"trf{i:02d}\", \"traffic\", **(trafficKwargs or {\"startRange\": (-60.0, 10.0)}))\n  File \"C:\\Users\\Danis\\Documents\\528\\FinalProject\\T-CAD\\src\\tcad\\simulation\\scenarios.py\", line 111, in addVehicle\n    v = float(rng.uniform(*speedRange)) if speed is None else speed\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"numpy/random/_generator.pyx\", line 1102, in numpy.random._generator.Generator.uniform\n  File \"numpy/random/_common.pyx\", line 634, in numpy.random._common.cont\n  File \"numpy/random/_common.pyx\", line 432, in numpy.random._common.check_constraint\nValueError: high - low < 0\n"
+}

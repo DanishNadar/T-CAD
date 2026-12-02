@@ -1,0 +1,21 @@
+{
+  "changeLatency": {
+    "bayes": {
+      "numberOfCaught": 9731,
+      "numberOfCensored": 406,
+      "meanLagS": 0.025064227725824676,
+      "medianLagS": 0.0,
+      "p95LagS": 0.10000000000000009
+    },
+    "hmm": {
+      "numberOfCaught": 10068,
+      "numberOfCensored": 57,
+      "meanLagS": 0.03548867699642431,
+      "medianLagS": 0.0,
+      "p95LagS": 0.1999999999999993
+    }
+  },
+  "modelWallS": 91.70198629998777,
+  "rssMb": 270.84765625,
+  "stateBytes": 2697696
+}

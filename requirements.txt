@@ -1,0 +1,14 @@
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+scikit-learn>=1.3
+shapely>=2.0
+PyYAML>=6.0
+psutil>=5.9
+# pygame-ce is API-compatible with pygame (`import pygame`) and ships wheels for more platforms
+# (including Windows ARM64). Classic `pygame>=2.5` also works where wheels exist.
+pygame-ce>=2.4
+imageio>=2.31
+Pillow>=10
+pytest>=7.4

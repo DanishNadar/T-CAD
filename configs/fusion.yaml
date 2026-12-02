@@ -1,0 +1,16 @@
+observationModel:
+  distanceBins: [0.0, 10.0, 20.0, 30.0, 40.0, 50.5]   # m, edges for distance-conditioned likelihoods
+  unknownPolicy: uninformative   # uninformative: Unknown carries no evidence | calibrated
+  laplaceAlpha: 1.0
+  useCalibrated: true            # false = nominal (uncalibrated) likelihoods
+  calibrationFile: data/calibration/observationModel.json
+  nominal:                        # assumed sensor reliability before calibration
+    pObsOccGivenOcc: 0.90
+    pObsFreeGivenOcc: 0.05
+    pObsFreeGivenFree: 0.95
+    pObsOccGivenFree: 0.02
+bayesianFusion:
+  priorOccupied: null            # null -> calibrated base rate
+  correlationModel: tempered     # none (naive independence) | tempered
+  rho: null                       # inter-source error correlation; null -> calibrated estimate
+  maxAbsLlr: 8.0                # clip per-observation log-likelihood ratio (nats)

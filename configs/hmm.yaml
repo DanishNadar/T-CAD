@@ -1,0 +1,22 @@
+hmm:
+  transition:
+    mode: learned           # learned (from calibration split) | fixed
+    pFreeToOcc: 0.01     # per 0.1 s step (used when mode = fixed or no calibration)
+    pOccToFree: 0.03
+  motionModel: motionCompensated   # static | motionCompensated | adaptive
+  motion:
+    minSpeed: 0.5          # m/s
+    arriveProbability: 0.8        # belief assigned to a tracked object's predicted footprint
+  adaptive:
+    ema: 0.2                # online estimate of per-cell change frequency
+    gain: 0.5
+    maxSwitch: 0.3
+  emissionMode: perVehicle  # perVehicle (product of per-agent likelihoods) | fused (single clipped pseudo-observation)
+  fusedMaxLlr: 3.0
+  evidenceRequiresCurrentObservation: true  # temporal beliefs contradict a claim only where currently observed
+tcad:
+  strongCadFpr: 0.01      # CAD alerts above the threshold at this validation FPR always fire
+  targetFpr: 0.05          # validation FPR target for threshold selection
+  logistic:
+    C: 1.0                  # inverse L2 regularisation strength
+    classWeight: balanced

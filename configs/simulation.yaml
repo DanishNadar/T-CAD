@@ -1,0 +1,27 @@
+simulation:
+  dt: 0.1                 # s, fixed timestep (= LiDAR cycle, 10 Hz)
+  duration: 15.0          # s, default scenario length
+  world:
+    halfSize: 70.0       # m, world spans [-70, 70]^2
+    laneWidth: 3.5       # m
+    lanesPerDirection: 2
+    shoulderWidth: 2.5   # m, parking shoulder (part of the ROI)
+    buildingMargin: 3.0  # m, gap between shoulder and corner buildings (occluders)
+  grid:
+    resolution: 0.5       # m, ROI occupancy-grid cell size (polygon-to-grid adapter)
+  vehicle:
+    length: 4.6           # m
+    width: 1.9            # m
+  motion:
+    lookahead: 10.0       # m, car-following corridor
+    minGap: 2.0          # m
+    timeHeadway: 1.0     # s
+    maxAccel: 3.0        # m/s^2
+    intersectionHalf: 7.0
+    approachZone: 10.0   # m, yielding decision zone before the intersection box
+scenarioDefaults:
+  numberOfCavs: 4
+  numberOfTraffic: 3
+  numberOfParked: 4
+  numberOfObstacles: 2
+  benignGhostRate: 0.05 # background transient ghosts per CAV per second

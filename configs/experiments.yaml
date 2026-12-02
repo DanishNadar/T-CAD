@@ -1,0 +1,51 @@
+experiments:
+  families: [normal, occlusion, contradictory, removal, transientNoise, movingObject,
+             missingObservations, correlatedErrors, persistentFabrication]
+  # Disjoint seed ranges => data are split by SCENARIO, never by frame.
+  splits:
+    calibration: {seedStart: 1000, seedsPerFamily: 2, families: [normal, occlusion, transientNoise, movingObject, correlatedErrors]}
+    train:       {seedStart: 2000, seedsPerFamily: 3}
+    validation:  {seedStart: 3000, seedsPerFamily: 3}
+    test:        {seedStart: 4000, seedsPerFamily: 5}
+  duration: 15.0            # s per scenario
+  workers: 10               # parallel processes
+  saveTraces: [test]       # splits whose full traces are stored (needed for replay / per-entity exports)
+  warmupFrames: 5          # first frames excluded from frame-level metrics (filters initialising)
+  targetFpr: 0.05          # validation false-positive-rate target for every threshold
+  strongCadFpr: 0.01      # validation FPR defining a "strong" CAD alert that T-CAD always preserves
+  testVariants:            # extra model replays of the SAME test traces (model-side overrides only)
+    hmmStatic: {hmm: {motionModel: static}}
+    hmmAdaptive: {hmm: {motionModel: adaptive}}
+    hmmFusedEmission: {hmm: {emissionMode: fused}}
+    hmmMemoryEvidence: {hmm: {evidenceRequiresCurrentObservation: false}}
+    naiveIndependence: {bayesianFusion: {correlationModel: none}}
+    uncalibrated: {observationModel: {useCalibrated: false}}
+  bootstrap:
+    numberOfResamples: 1000
+    confidence: 0.95
+    seed: 7
+  robustness:
+    seeds: [5000, 5001, 5002, 5003, 5004]
+    families: [contradictory, removal, transientNoise]
+    experiments:
+      R1SensorNoise:   {kind: config, param: sensors.lidar.noiseScale, values: [0.5, 1.0, 2.0, 4.0, 6.0]}
+      R2Missing:        {kind: config, param: network.packetLoss, values: [0.0, 0.2, 0.4, 0.6, 0.8]}
+      R3Observers:      {kind: scenario, param: numberOfCavs, values: [2, 3, 4, 6]}
+      R4Temporal:       {kind: scenario, param: fabricationDuration, values: [0.1, 0.3, 0.5, 1.0, 2.0, 4.0], families: [contradictory]}
+      R5Moving:         {kind: scenario, param: trafficSpeedMax, values: [4.0, 8.0, 12.0, 16.0], families: [movingObject, contradictory],
+                          variants: {hmmStatic: {hmm: {motionModel: static}}, hmmAdaptive: {hmm: {motionModel: adaptive}}}}
+      R6Localization:   {kind: config, param: sensors.localization.positionSigma, values: [0.0, 0.1, 0.2, 0.4, 0.8]}
+      R7Correlation:    {kind: scenario, param: disturbanceMode, values: [independent, shared], families: [correlatedErrors],
+                          variants: {naiveIndependence: {bayesianFusion: {correlationModel: none}}}}
+      R8Delay:          {kind: config, param: network.delayBase, values: [0.0, 0.05, 0.1, 0.2, 0.4]}
+      R9Transitions:    {kind: model, values: [[0.001, 0.001], [0.01, 0.03], [0.05, 0.1], [0.2, 0.3], learned]}
+    R10Runtime:
+      duration: 5.0
+      seed: 6000
+      family: normal
+      sweeps:
+        numberOfCavs: [2, 4, 6, 8]
+        gridResolution: [1.0, 0.5, 0.25]
+        lidarRays: [180, 360, 720]
+        numberOfTraffic: [0, 5, 10, 20]
+        updatePeriodFrames: [1, 2, 5]

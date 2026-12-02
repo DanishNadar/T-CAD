@@ -1,0 +1,52 @@
+sensors:
+  enabled: [lidar]        # any of: lidar, radar, camera (lidar-only = closest to the paper)
+  lidar:                  # 2D ray-casting educational model (not a 3D automotive LiDAR)
+    numberOfRays: 360         # 1 degree resolution (CAD uses 1-degree free-space sectors)
+    maxRange: 50.0       # m (CAD occupancy maps extend to 50 m)
+    rangeNoiseBase: 0.03     # m
+    rangeNoisePerM: 0.002   # m per m of range
+    missProbabilityBase: 0.02
+    missProbabilityFar: 0.10        # added at max range (quadratic in d / R)
+    falseReturnProbability: 0.002   # per ray, spurious return before the true surface
+    groundExtentNoise: 0.2   # m
+    noiseScale: 1.0           # global multiplier (robustness experiment R1)
+  radar:
+    maxRange: 60.0
+    fovDeg: 150.0
+    detectionProbability: 0.9
+    rangeSigma: 0.4
+    bearingSigmaDeg: 2.5     # coarser than LiDAR
+    velocitySigma: 0.3
+    clutterRate: 0.2          # Poisson false detections per scan
+  camera:                      # synthetic detection sensor (no images, no learned model)
+    maxRange: 45.0
+    fovDeg: 90.0
+    falseNegativeRate: 0.1
+    falsePositiveRate: 0.05
+    bearingSigmaDeg: 1.0
+    depthRelativeSigma: 0.06
+  localization:
+    positionSigma: 0.0        # m, per-frame bounded synthetic localisation noise (R6)
+    yawSigmaDeg: 0.0
+    maxError: 1.0             # m, bound on position error
+perception:
+  occupancy:
+    freeMargin: 0.3      # m, free space stops this far before a return
+    clusterGap: 1.0      # m, consecutive returns closer than this form one object
+    occupiedBuffer: 0.27 # m, hull buffer (> half a grid cell: thin hulls stay connected)
+    blindMargin: 1.0     # m, near-field blind zone around the sensing vehicle's own body
+  detection:
+    minPoints: 3
+    maxExtent: 8.0       # m (authors' filterSegmentation uses 8 m)
+  intraVehicleFusion:
+    associationGate: 2.5
+    confidenceCombination: max   # max (no independence assumption) | noisyOr
+    standaloneMinConfidence: 0.6
+    detectionsToOccupancy: true
+    occupancyMinConfidence: 0.7
+  tracking:
+    gate: 3.0
+    alpha: 0.6
+    beta: 0.25
+    maxMisses: 3
+    minHits: 2

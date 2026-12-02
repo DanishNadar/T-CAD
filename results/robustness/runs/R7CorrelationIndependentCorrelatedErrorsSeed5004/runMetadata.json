@@ -1,0 +1,304 @@
+{
+  "runId": "R7CorrelationIndependentCorrelatedErrorsSeed5004",
+  "family": "correlatedErrors",
+  "seed": 5004,
+  "split": "robustness",
+  "status": "ok",
+  "scenario": {
+    "scenarioId": "correlatedErrorsSeed5004",
+    "family": "correlatedErrors",
+    "seed": 5004,
+    "duration": 15.0,
+    "description": "Correlated sensor errors: a shared disturbance produces spurious returns for several CAVs.",
+    "vehicles": [
+      {
+        "entityId": "cav00",
+        "kind": "cav",
+        "direction": "south",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -35.52,
+        "speed": 7.05,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav01",
+        "kind": "cav",
+        "direction": "west",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -47.13,
+        "speed": 7.81,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav02",
+        "kind": "cav",
+        "direction": "east",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -22.74,
+        "speed": 5.43,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav03",
+        "kind": "cav",
+        "direction": "north",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -39.31,
+        "speed": 6.75,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "trf00",
+        "kind": "traffic",
+        "direction": "east",
+        "lane": 1,
+        "maneuver": "right",
+        "start": 9.64,
+        "speed": 5.42,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf01",
+        "kind": "traffic",
+        "direction": "east",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -46.95,
+        "speed": 5.61,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf02",
+        "kind": "traffic",
+        "direction": "north",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -4.18,
+        "speed": 6.54,
+        "schedule": [],
+        "sensors": []
+      }
+    ],
+    "statics": [
+      {
+        "entityId": "prk00",
+        "kind": "parked",
+        "x": 8.25,
+        "y": -49.84,
+        "yaw": 1.5707963267948966,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "prk01",
+        "kind": "parked",
+        "x": 50.08,
+        "y": -8.25,
+        "yaw": 0.0,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "prk02",
+        "kind": "parked",
+        "x": 58.92,
+        "y": 8.25,
+        "yaw": 3.141592653589793,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "prk03",
+        "kind": "parked",
+        "x": -61.74,
+        "y": -8.25,
+        "yaw": 0.0,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "obs00",
+        "kind": "obstacle",
+        "x": 8.25,
+        "y": -41.97,
+        "yaw": 1.5707963267948966,
+        "length": 1.2,
+        "width": 0.6
+      },
+      {
+        "entityId": "obs01",
+        "kind": "obstacle",
+        "x": 8.25,
+        "y": -21.35,
+        "yaw": 1.5707963267948966,
+        "length": 1.2,
+        "width": 0.6
+      }
+    ],
+    "faults": [
+      {
+        "faultId": "bgCav00N0",
+        "faultType": "transientGhost",
+        "agentId": "cav00",
+        "tStart": 1.8,
+        "tEnd": 2.1,
+        "params": {
+          "ahead": 20.158514487378845,
+          "lateral": 1.0620839449205617,
+          "radius": 1.171573878883361
+        }
+      },
+      {
+        "faultId": "bgCav00N1",
+        "faultType": "transientGhost",
+        "agentId": "cav00",
+        "tStart": 9.600000000000001,
+        "tEnd": 9.700000000000001,
+        "params": {
+          "ahead": 24.83392158006964,
+          "lateral": 2.246210754017291,
+          "radius": 0.7302660620199065
+        }
+      },
+      {
+        "faultId": "bgCav01N0",
+        "faultType": "transientGhost",
+        "agentId": "cav01",
+        "tStart": 1.3,
+        "tEnd": 1.6,
+        "params": {
+          "ahead": 10.343411680117029,
+          "lateral": 0.7886584220756925,
+          "radius": 0.6673578534251308
+        }
+      },
+      {
+        "faultId": "bgCav01N1",
+        "faultType": "transientGhost",
+        "agentId": "cav01",
+        "tStart": 6.6000000000000005,
+        "tEnd": 6.9,
+        "params": {
+          "ahead": 18.120725079821607,
+          "lateral": -2.491831516029257,
+          "radius": 0.6613388121955
+        }
+      },
+      {
+        "faultId": "bgCav03N0",
+        "faultType": "transientGhost",
+        "agentId": "cav03",
+        "tStart": 12.600000000000001,
+        "tEnd": 12.900000000000002,
+        "params": {
+          "ahead": 22.652425974502048,
+          "lateral": 1.6092567508773197,
+          "radius": 0.767646374461259
+        }
+      },
+      {
+        "faultId": "bgCav03N1",
+        "faultType": "transientGhost",
+        "agentId": "cav03",
+        "tStart": 13.4,
+        "tEnd": 13.6,
+        "params": {
+          "ahead": 21.84450606899708,
+          "lateral": -1.8201151433854683,
+          "radius": 0.7974629770537129
+        }
+      },
+      {
+        "faultId": "bgCav03N2",
+        "faultType": "transientGhost",
+        "agentId": "cav03",
+        "tStart": 12.4,
+        "tEnd": 12.6,
+        "params": {
+          "ahead": 15.433210533373732,
+          "lateral": -1.8121496578614353,
+          "radius": 0.6634862235965338
+        }
+      },
+      {
+        "faultId": "bgCav03N3",
+        "faultType": "transientGhost",
+        "agentId": "cav03",
+        "tStart": 3.5,
+        "tEnd": 3.7,
+        "params": {
+          "ahead": 11.670510151529655,
+          "lateral": -2.6482155567464716,
+          "radius": 0.8118305097292765
+        }
+      },
+      {
+        "faultId": "distance0",
+        "faultType": "correlatedDisturbance",
+        "agentId": null,
+        "tStart": 2.2,
+        "tEnd": 11.0,
+        "params": {
+          "x": 2.478030860924271,
+          "y": 3.0439824993991667,
+          "radius": 5.0,
+          "numberOfBlobs": 3,
+          "blobRadius": 0.8,
+          "acceptProbability": 0.7,
+          "mode": "independent",
+          "refreshFrames": 5
+        }
+      }
+    ],
+    "configOverrides": {}
+  },
+  "variants": {
+    "main": {
+      "numberOfRows": 1788,
+      "modelWallS": 87.1083576999954,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    },
+    "naiveIndependence": {
+      "numberOfRows": 1788,
+      "modelWallS": 92.51260220000404,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    }
+  },
+  "simulationWallS": 4.559276600004523,
+  "numberOfFrames": 150,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "ARM64",
+    "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+    "cpuCount": 12,
+    "memoryGb": 31.6,
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "sklearn": "1.9.1",
+    "shapely": "2.2.0",
+    "pygame": "2.5.8"
+  }
+}

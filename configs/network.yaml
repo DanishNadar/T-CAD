@@ -1,0 +1,15 @@
+network:
+  commRange: 150.0       # m
+  delayBase: 0.05        # s
+  delayJitter: 0.02      # s (half-normal)
+  delayMin: 0.0
+  delayMax: 1.0
+  packetLoss: 0.0
+  burstyLoss: false
+  burstEnterProbability: 0.05
+  burstExitProbability: 0.3
+  burstLossProbability: 0.9
+  preserveOrder: false   # false = messages may be re-ordered by jitter
+  updatePeriodFrames: 1 # 1 = 10 Hz reports
+  clockSyncSigma: 0.0   # s, constant per-agent timestamp offset std
+  lateThreshold: 0.1     # s, delays above this are logged as late

@@ -1,0 +1,261 @@
+{
+  "runId": "R5Moving12p0MovingObjectSeed5000",
+  "family": "movingObject",
+  "seed": 5000,
+  "split": "robustness",
+  "status": "ok",
+  "scenario": {
+    "scenarioId": "movingObjectSeed5000",
+    "family": "movingObject",
+    "seed": 5000,
+    "duration": 15.0,
+    "description": "Moving objects: dense crossing traffic, legitimate occupancy changes.",
+    "vehicles": [
+      {
+        "entityId": "cav00",
+        "kind": "cav",
+        "direction": "east",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -24.42,
+        "speed": 4.15,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav01",
+        "kind": "cav",
+        "direction": "south",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -18.17,
+        "speed": 3.99,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav02",
+        "kind": "cav",
+        "direction": "north",
+        "lane": 0,
+        "maneuver": "straight",
+        "start": -15.59,
+        "speed": 4.15,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav03",
+        "kind": "cav",
+        "direction": "west",
+        "lane": 0,
+        "maneuver": "straight",
+        "start": -14.09,
+        "speed": 4.8,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "trf00",
+        "kind": "traffic",
+        "direction": "west",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -61.29,
+        "speed": 11.42,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf01",
+        "kind": "traffic",
+        "direction": "east",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -50.29,
+        "speed": 10.93,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf02",
+        "kind": "traffic",
+        "direction": "north",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -61.1,
+        "speed": 8.98,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf03",
+        "kind": "traffic",
+        "direction": "south",
+        "lane": 1,
+        "maneuver": "right",
+        "start": -36.24,
+        "speed": 7.66,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf04",
+        "kind": "traffic",
+        "direction": "north",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -33.76,
+        "speed": 11.71,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf05",
+        "kind": "traffic",
+        "direction": "north",
+        "lane": 0,
+        "maneuver": "straight",
+        "start": -52.95,
+        "speed": 6.57,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf06",
+        "kind": "traffic",
+        "direction": "north",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -13.25,
+        "speed": 9.05,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf07",
+        "kind": "traffic",
+        "direction": "west",
+        "lane": 1,
+        "maneuver": "right",
+        "start": -21.53,
+        "speed": 8.63,
+        "schedule": [],
+        "sensors": []
+      }
+    ],
+    "statics": [
+      {
+        "entityId": "prk00",
+        "kind": "parked",
+        "x": -35.69,
+        "y": -8.25,
+        "yaw": 0.0,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "prk01",
+        "kind": "parked",
+        "x": 8.25,
+        "y": -43.96,
+        "yaw": 1.5707963267948966,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "obs00",
+        "kind": "obstacle",
+        "x": -8.25,
+        "y": -29.81,
+        "yaw": 1.5707963267948966,
+        "length": 1.2,
+        "width": 0.6
+      }
+    ],
+    "faults": [
+      {
+        "faultId": "bgCav00N0",
+        "faultType": "transientGhost",
+        "agentId": "cav00",
+        "tStart": 4.800000000000001,
+        "tEnd": 4.9,
+        "params": {
+          "ahead": 21.87513086657121,
+          "lateral": -3.9766478420553106,
+          "radius": 0.9959958976625976
+        }
+      },
+      {
+        "faultId": "bgCav00N1",
+        "faultType": "transientGhost",
+        "agentId": "cav00",
+        "tStart": 5.7,
+        "tEnd": 5.9,
+        "params": {
+          "ahead": 14.549493205840072,
+          "lateral": 3.171631221265951,
+          "radius": 1.0831601220071003
+        }
+      },
+      {
+        "faultId": "bgCav03N0",
+        "faultType": "transientGhost",
+        "agentId": "cav03",
+        "tStart": 9.8,
+        "tEnd": 10.100000000000001,
+        "params": {
+          "ahead": 12.518457441611258,
+          "lateral": -3.7350731907282215,
+          "radius": 0.6323059524648518
+        }
+      }
+    ],
+    "configOverrides": {}
+  },
+  "variants": {
+    "main": {
+      "numberOfRows": 1787,
+      "modelWallS": 98.97442110000702,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    },
+    "hmmStatic": {
+      "numberOfRows": 1787,
+      "modelWallS": 90.31583580000733,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    },
+    "hmmAdaptive": {
+      "numberOfRows": 1787,
+      "modelWallS": 94.52462579999701,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    }
+  },
+  "simulationWallS": 9.02697310000076,
+  "numberOfFrames": 150,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "ARM64",
+    "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+    "cpuCount": 12,
+    "memoryGb": 31.6,
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "sklearn": "1.9.1",
+    "shapely": "2.2.0",
+    "pygame": "2.5.8"
+  }
+}

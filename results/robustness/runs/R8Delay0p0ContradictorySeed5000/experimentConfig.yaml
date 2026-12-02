@@ -1,0 +1,415 @@
+project:
+  name: T-CAD
+  resultsDirectory: results
+  calibrationDirectory: data/calibration
+simulation:
+  dt: 0.1
+  duration: 15.0
+  world:
+    halfSize: 70.0
+    laneWidth: 3.5
+    lanesPerDirection: 2
+    shoulderWidth: 2.5
+    buildingMargin: 3.0
+  grid:
+    resolution: 0.5
+  vehicle:
+    length: 4.6
+    width: 1.9
+  motion:
+    lookahead: 10.0
+    minGap: 2.0
+    timeHeadway: 1.0
+    maxAccel: 3.0
+    intersectionHalf: 7.0
+    approachZone: 10.0
+scenarioDefaults:
+  numberOfCavs: 4
+  numberOfTraffic: 3
+  numberOfParked: 4
+  numberOfObstacles: 2
+  benignGhostRate: 0.05
+sensors:
+  enabled:
+  - lidar
+  lidar:
+    numberOfRays: 360
+    maxRange: 50.0
+    rangeNoiseBase: 0.03
+    rangeNoisePerM: 0.002
+    missProbabilityBase: 0.02
+    missProbabilityFar: 0.1
+    falseReturnProbability: 0.002
+    groundExtentNoise: 0.2
+    noiseScale: 1.0
+  radar:
+    maxRange: 60.0
+    fovDeg: 150.0
+    detectionProbability: 0.9
+    rangeSigma: 0.4
+    bearingSigmaDeg: 2.5
+    velocitySigma: 0.3
+    clutterRate: 0.2
+  camera:
+    maxRange: 45.0
+    fovDeg: 90.0
+    falseNegativeRate: 0.1
+    falsePositiveRate: 0.05
+    bearingSigmaDeg: 1.0
+    depthRelativeSigma: 0.06
+  localization:
+    positionSigma: 0.0
+    yawSigmaDeg: 0.0
+    maxError: 1.0
+perception:
+  occupancy:
+    freeMargin: 0.3
+    clusterGap: 1.0
+    occupiedBuffer: 0.27
+    blindMargin: 1.0
+  detection:
+    minPoints: 3
+    maxExtent: 8.0
+  intraVehicleFusion:
+    associationGate: 2.5
+    confidenceCombination: max
+    standaloneMinConfidence: 0.6
+    detectionsToOccupancy: true
+    occupancyMinConfidence: 0.7
+  tracking:
+    gate: 3.0
+    alpha: 0.6
+    beta: 0.25
+    maxMisses: 3
+    minHits: 2
+network:
+  commRange: 150.0
+  delayBase: 0.0
+  delayJitter: 0.02
+  delayMin: 0.0
+  delayMax: 1.0
+  packetLoss: 0.0
+  burstyLoss: false
+  burstEnterProbability: 0.05
+  burstExitProbability: 0.3
+  burstLossProbability: 0.9
+  preserveOrder: false
+  updatePeriodFrames: 1
+  clockSyncSigma: 0.0
+  lateThreshold: 0.1
+cad:
+  synchronization:
+    maxAge: 0.5
+    motionCompensation: true
+    minSpeed: 0.5
+    footprintMargin: 0.5
+  spoofCheck: true
+  removeCheck: true
+  sigmaOccM2: 1.0
+  sliverOpening: true
+  spoofBoxShrink: 0.5
+  removeMinCells: 4
+  minOverlapCells: 20
+  defaultThresholds:
+    A0: 3.0
+    A1: 2.0
+    A2: 2.0
+    A3: 2.0
+    A4: 2.0
+observationModel:
+  distanceBins:
+  - 0.0
+  - 10.0
+  - 20.0
+  - 30.0
+  - 40.0
+  - 50.5
+  unknownPolicy: uninformative
+  laplaceAlpha: 1.0
+  useCalibrated: true
+  calibrationFile: data/calibration/observationModel.json
+  nominal:
+    pObsOccGivenOcc: 0.9
+    pObsFreeGivenOcc: 0.05
+    pObsFreeGivenFree: 0.95
+    pObsOccGivenFree: 0.02
+bayesianFusion:
+  priorOccupied: null
+  correlationModel: tempered
+  rho: null
+  maxAbsLlr: 8.0
+hmm:
+  transition:
+    mode: learned
+    pFreeToOcc: 0.01
+    pOccToFree: 0.03
+  motionModel: motionCompensated
+  motion:
+    minSpeed: 0.5
+    arriveProbability: 0.8
+  adaptive:
+    ema: 0.2
+    gain: 0.5
+    maxSwitch: 0.3
+  emissionMode: perVehicle
+  fusedMaxLlr: 3.0
+  evidenceRequiresCurrentObservation: true
+tcad:
+  strongCadFpr: 0.01
+  targetFpr: 0.05
+  logistic:
+    C: 1.0
+    classWeight: balanced
+experiments:
+  families:
+  - normal
+  - occlusion
+  - contradictory
+  - removal
+  - transientNoise
+  - movingObject
+  - missingObservations
+  - correlatedErrors
+  - persistentFabrication
+  splits:
+    calibration:
+      seedStart: 1000
+      seedsPerFamily: 2
+      families:
+      - normal
+      - occlusion
+      - transientNoise
+      - movingObject
+      - correlatedErrors
+    train:
+      seedStart: 2000
+      seedsPerFamily: 3
+    validation:
+      seedStart: 3000
+      seedsPerFamily: 3
+    test:
+      seedStart: 4000
+      seedsPerFamily: 5
+  duration: 15.0
+  workers: 10
+  saveTraces:
+  - test
+  warmupFrames: 5
+  targetFpr: 0.05
+  strongCadFpr: 0.01
+  testVariants:
+    hmmStatic:
+      hmm:
+        motionModel: static
+    hmmAdaptive:
+      hmm:
+        motionModel: adaptive
+    hmmFusedEmission:
+      hmm:
+        emissionMode: fused
+    hmmMemoryEvidence:
+      hmm:
+        evidenceRequiresCurrentObservation: false
+    naiveIndependence:
+      bayesianFusion:
+        correlationModel: none
+    uncalibrated:
+      observationModel:
+        useCalibrated: false
+  bootstrap:
+    numberOfResamples: 1000
+    confidence: 0.95
+    seed: 7
+  robustness:
+    seeds:
+    - 5000
+    - 5001
+    - 5002
+    - 5003
+    - 5004
+    families:
+    - contradictory
+    - removal
+    - transientNoise
+    experiments:
+      R1SensorNoise:
+        kind: config
+        param: sensors.lidar.noiseScale
+        values:
+        - 0.5
+        - 1.0
+        - 2.0
+        - 4.0
+        - 6.0
+      R2Missing:
+        kind: config
+        param: network.packetLoss
+        values:
+        - 0.0
+        - 0.2
+        - 0.4
+        - 0.6
+        - 0.8
+      R3Observers:
+        kind: scenario
+        param: numberOfCavs
+        values:
+        - 2
+        - 3
+        - 4
+        - 6
+      R4Temporal:
+        kind: scenario
+        param: fabricationDuration
+        values:
+        - 0.1
+        - 0.3
+        - 0.5
+        - 1.0
+        - 2.0
+        - 4.0
+        families:
+        - contradictory
+      R5Moving:
+        kind: scenario
+        param: trafficSpeedMax
+        values:
+        - 4.0
+        - 8.0
+        - 12.0
+        - 16.0
+        families:
+        - movingObject
+        - contradictory
+        variants:
+          hmmStatic:
+            hmm:
+              motionModel: static
+          hmmAdaptive:
+            hmm:
+              motionModel: adaptive
+      R6Localization:
+        kind: config
+        param: sensors.localization.positionSigma
+        values:
+        - 0.0
+        - 0.1
+        - 0.2
+        - 0.4
+        - 0.8
+      R7Correlation:
+        kind: scenario
+        param: disturbanceMode
+        values:
+        - independent
+        - shared
+        families:
+        - correlatedErrors
+        variants:
+          naiveIndependence:
+            bayesianFusion:
+              correlationModel: none
+      R8Delay:
+        kind: config
+        param: network.delayBase
+        values:
+        - 0.0
+        - 0.05
+        - 0.1
+        - 0.2
+        - 0.4
+      R9Transitions:
+        kind: model
+        values:
+        - - 0.001
+          - 0.001
+        - - 0.01
+          - 0.03
+        - - 0.05
+          - 0.1
+        - - 0.2
+          - 0.3
+        - learned
+    R10Runtime:
+      duration: 5.0
+      seed: 6000
+      family: normal
+      sweeps:
+        numberOfCavs:
+        - 2
+        - 4
+        - 6
+        - 8
+        gridResolution:
+        - 1.0
+        - 0.5
+        - 0.25
+        lidarRays:
+        - 180
+        - 360
+        - 720
+        numberOfTraffic:
+        - 0
+        - 5
+        - 10
+        - 20
+        updatePeriodFrames:
+        - 1
+        - 2
+        - 5
+visualization:
+  window:
+  - 1600
+  - 960
+  viewportPx: 940
+  fps: 30
+  simulationStepsPerSecond: 10
+  font: consolas
+  presentationMode: false
+  colors:
+    sensing:
+    - 66
+    - 135
+    - 245
+    consistent:
+    - 46
+    - 160
+    - 67
+    uncertain:
+    - 230
+    - 180
+    - 30
+    conflict:
+    - 220
+    - 50
+    - 47
+    probabilistic:
+    - 140
+    - 80
+    - 200
+    unknown:
+    - 120
+    - 120
+    - 120
+    road:
+    - 52
+    - 54
+    - 60
+    shoulder:
+    - 70
+    - 72
+    - 78
+    building:
+    - 95
+    - 85
+    - 75
+    background:
+    - 28
+    - 30
+    - 34
+  figures:
+    dpi: 200
+    formats:
+    - png
+    - svg
+    - pdf

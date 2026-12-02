@@ -1,0 +1,21 @@
+visualization:
+  window: [1600, 960]       # px
+  viewportPx: 940          # square world viewport
+  fps: 30                   # render rate (independent of simulation dt)
+  simulationStepsPerSecond: 10  # playback speed 1x = real time
+  font: consolas
+  presentationMode: false
+  colors:                   # semantic palette (RGB)
+    sensing: [66, 135, 245]       # blue   - raw perception / sensing
+    consistent: [46, 160, 67]     # green  - consistent occupied / verified geometry
+    uncertain: [230, 180, 30]     # yellow - uncertain evidence
+    conflict: [220, 50, 47]       # red    - detected contradictions
+    probabilistic: [140, 80, 200] # purple - HMM / probabilistic inference
+    unknown: [120, 120, 120]      # gray   - unknown / unobserved
+    road: [52, 54, 60]
+    shoulder: [70, 72, 78]
+    building: [95, 85, 75]
+    background: [28, 30, 34]
+  figures:
+    dpi: 200
+    formats: [png, svg, pdf]

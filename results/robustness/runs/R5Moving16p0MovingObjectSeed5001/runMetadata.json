@@ -1,0 +1,273 @@
+{
+  "runId": "R5Moving16p0MovingObjectSeed5001",
+  "family": "movingObject",
+  "seed": 5001,
+  "split": "robustness",
+  "status": "ok",
+  "scenario": {
+    "scenarioId": "movingObjectSeed5001",
+    "family": "movingObject",
+    "seed": 5001,
+    "duration": 15.0,
+    "description": "Moving objects: dense crossing traffic, legitimate occupancy changes.",
+    "vehicles": [
+      {
+        "entityId": "cav00",
+        "kind": "cav",
+        "direction": "north",
+        "lane": 1,
+        "maneuver": "right",
+        "start": -15.6,
+        "speed": 3.55,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav01",
+        "kind": "cav",
+        "direction": "west",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -24.38,
+        "speed": 4.46,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav02",
+        "kind": "cav",
+        "direction": "east",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -16.75,
+        "speed": 3.8,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "cav03",
+        "kind": "cav",
+        "direction": "south",
+        "lane": 0,
+        "maneuver": "straight",
+        "start": -20.34,
+        "speed": 2.2,
+        "schedule": [],
+        "sensors": [
+          "lidar"
+        ]
+      },
+      {
+        "entityId": "trf00",
+        "kind": "traffic",
+        "direction": "south",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -14.48,
+        "speed": 15.1,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf01",
+        "kind": "traffic",
+        "direction": "south",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -42.98,
+        "speed": 8.59,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf02",
+        "kind": "traffic",
+        "direction": "west",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -5.45,
+        "speed": 8.35,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf03",
+        "kind": "traffic",
+        "direction": "west",
+        "lane": 0,
+        "maneuver": "straight",
+        "start": -33.19,
+        "speed": 14.75,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf04",
+        "kind": "traffic",
+        "direction": "north",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -18.99,
+        "speed": 10.94,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf05",
+        "kind": "traffic",
+        "direction": "west",
+        "lane": 0,
+        "maneuver": "left",
+        "start": -56.43,
+        "speed": 11.17,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf06",
+        "kind": "traffic",
+        "direction": "south",
+        "lane": 1,
+        "maneuver": "straight",
+        "start": -48.34,
+        "speed": 8.92,
+        "schedule": [],
+        "sensors": []
+      },
+      {
+        "entityId": "trf07",
+        "kind": "traffic",
+        "direction": "south",
+        "lane": 0,
+        "maneuver": "straight",
+        "start": -2.03,
+        "speed": 11.53,
+        "schedule": [],
+        "sensors": []
+      }
+    ],
+    "statics": [
+      {
+        "entityId": "prk00",
+        "kind": "parked",
+        "x": 56.79,
+        "y": 8.25,
+        "yaw": 3.141592653589793,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "prk01",
+        "kind": "parked",
+        "x": -8.25,
+        "y": 36.4,
+        "yaw": -1.5707963267948966,
+        "length": 4.6,
+        "width": 1.9
+      },
+      {
+        "entityId": "obs00",
+        "kind": "obstacle",
+        "x": -48.09,
+        "y": 8.25,
+        "yaw": 0.0,
+        "length": 1.2,
+        "width": 0.6
+      }
+    ],
+    "faults": [
+      {
+        "faultId": "bgCav00N0",
+        "faultType": "transientGhost",
+        "agentId": "cav00",
+        "tStart": 6.0,
+        "tEnd": 6.3,
+        "params": {
+          "ahead": 11.132274176752794,
+          "lateral": -2.271339944048205,
+          "radius": 0.7565947194984022
+        }
+      },
+      {
+        "faultId": "bgCav00N1",
+        "faultType": "transientGhost",
+        "agentId": "cav00",
+        "tStart": 11.8,
+        "tEnd": 12.0,
+        "params": {
+          "ahead": 17.763506026687857,
+          "lateral": 3.0769637988137815,
+          "radius": 0.8993575307525863
+        }
+      },
+      {
+        "faultId": "bgCav02N0",
+        "faultType": "transientGhost",
+        "agentId": "cav02",
+        "tStart": 8.200000000000001,
+        "tEnd": 8.3,
+        "params": {
+          "ahead": 14.267979440433324,
+          "lateral": 1.635508090624489,
+          "radius": 1.1218179261283978
+        }
+      },
+      {
+        "faultId": "bgCav02N1",
+        "faultType": "transientGhost",
+        "agentId": "cav02",
+        "tStart": 12.700000000000001,
+        "tEnd": 13.000000000000002,
+        "params": {
+          "ahead": 13.94959063354125,
+          "lateral": 1.3937888981969504,
+          "radius": 0.6053481377204828
+        }
+      }
+    ],
+    "configOverrides": {}
+  },
+  "variants": {
+    "main": {
+      "numberOfRows": 1788,
+      "modelWallS": 94.0024071999942,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    },
+    "hmmStatic": {
+      "numberOfRows": 1788,
+      "modelWallS": 90.40845979998994,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    },
+    "hmmAdaptive": {
+      "numberOfRows": 1788,
+      "modelWallS": 91.86772840000049,
+      "obsModel": "calibrated",
+      "decision": "validation"
+    }
+  },
+  "simulationWallS": 7.615934699992067,
+  "numberOfFrames": 150,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "ARM64",
+    "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+    "cpuCount": 12,
+    "memoryGb": 31.6,
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "sklearn": "1.9.1",
+    "shapely": "2.2.0",
+    "pygame": "2.5.8"
+  }
+}

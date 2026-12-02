@@ -1,0 +1,6 @@
+# T-CAD default configuration. All other files in configs/ are merged on top of this
+# one (see tcad.utils.config.loadConfig). Units: metres, seconds, radians unless *_deg.
+project:
+  name: T-CAD
+  resultsDirectory: results
+  calibrationDirectory: data/calibration
